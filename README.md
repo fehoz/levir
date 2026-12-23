@@ -1,6 +1,6 @@
 # levir
 
-levir grew out of a script I kept copying between projects to handle srv sort in network identifiers.
+levir ranks DNS SRV answers for failover: lowest value first, zero-weight target last, _sip._tcp results as sorted tuples on multiple keys.
 
 levir: compact net utility for srv sort (python)
 
@@ -34,6 +34,11 @@ print(status)
 ```
 
 Exit status is 0 when every record passes, 1 when something needs attention, 2 on bad input.
+
+
+## Details
+
+Entries are returned in ascending sequence; records of equal rank form resource groups, and _sip._tcp answers come back as sorted tuples with multiple keys.
 
 ## Edge cases it handles
 
